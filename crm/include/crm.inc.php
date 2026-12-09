@@ -23,7 +23,7 @@
 // Configuration ///////////////////////////////////////////////////////////////
 $crm_version = array(
     'major' => 0
-    , 'minor' => 10
+    , 'minor' => 11
     , 'patch' => 0
     , 'revision' => 'dev'
 );
