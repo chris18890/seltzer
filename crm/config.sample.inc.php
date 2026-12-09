@@ -26,6 +26,24 @@ $config_db_user = '';
 $config_db_password = '';
 $config_db_db = '';
 
+// LDAP variables (used when the ldap module is enabled)
+// $config_ldap_type = "ad";                                        // "ad" (Active Directory) or "openldap" (OpenLDAP / Synology Directory Server)
+// $config_ldap_protocol = "ldaps";                                 // ldaps, or ldap (StartTLS is then required)
+// $config_ldap_host = "<server>.<domain>.<sld>.<tld>";             // ldap server; must match its certificate
+// $config_ldap_port = "636";                                       // ldap server port number (636 ldaps, 389 ldap+StartTLS)
+// $config_ldap_ca_cert = "";                                       // optional CA certificate file used to verify the server
+// $config_ldap_base_dn = "dc=<domain>,dc=<sld>,dc=<tld>";          // ldap base DN
+// $config_ldap_user = "cn=seltzer,ou=Service,$config_ldap_base_dn"; // service account that can manage the OUs below
+// $config_ldap_password = "";                                      // service account password
+// $config_ldap_user_ou = "ou=Members";                             // where accounts are created, relative to the base DN
+// $config_ldap_group_ou = "ou=Groups";                             // where plan groups are created, relative to the base DN
+// $config_ldap_group_prefix = "";                                  // e.g. "Seltzer " to keep plan groups apart from other groups
+// $config_ldap_upn_suffix = "";                                    // AD only: userPrincipalName suffix, defaults to the base DN's domain
+// $config_ldap_disable = "shadow";                                 // OpenLDAP only: how lapsed accounts are disabled: shadow, ppolicy or none
+// $config_ldap_posix = false;                                      // OpenLDAP only: add posixAccount (uidNumber, gidNumber, homeDirectory)
+// $config_ldap_uid_base = 10000;                                   // OpenLDAP posix: uidNumber = this + contact id
+// $config_ldap_gid = 100;                                          // OpenLDAP posix: gidNumber for every account
+
 // Site info
 
 // The title to display in the title bar
@@ -120,18 +138,30 @@ $config_modules[] = "profile_picture";
 // Email list management
 //$config_modules[] = "email_list";
 
+// LDAP connection
+//$config_modules[] = "ldap";
+
+// Track Tool Inventory
+//$config_modules[] = "tool";
+
+// Track Member Training
+//$config_modules[] = "training";
+
 // Links to show in the main menu
 $config_links = array(
     '<front>' => 'Home'
     , 'members' => 'Members'
     , 'plans' => 'Plans'
     , 'keys' => 'Keys'
+    , 'tools' => 'Tools'
+    , 'trainings' => 'Training'
     , 'user_metas' => 'User Meta Data'
     , 'plan_metas' => 'Plan Meta Data'
     , 'payments' => 'Payments'
     , 'accounts' => 'Accounts'
     , 'email_lists' => 'Email Lists'
     , 'reports' => 'Reports'
+    , 'ldap' => 'LDAP'
     , 'permissions' => 'Permissions'
     , 'global_options' => 'Global Options'
     , 'upgrade' => 'Upgrade'
